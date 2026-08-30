@@ -1,6 +1,6 @@
 import { Member, RoleConfig, FacultyId } from '../types';
 
-export const NEVER_DRAWN_NAMES = ['Ellen'];
+export const NEVER_DRAWN_NAMES = ['Ellen', 'Christie'];
 
 export const FIXED_DEFAULT_MO = 'Ted';
 
@@ -14,7 +14,7 @@ export function getMeetingDateFormat(date: Date = new Date()): string {
 export const DEFAULT_MEMBERS: Member[] = [
   { id: '1', name: 'Ellen', isExempt: true },
   { id: '2', name: 'Ted' },
-  { id: '3', name: 'Christie' },
+  { id: '3', name: 'Christie', isExempt: true },
   { id: '4', name: 'Christine' },
   { id: '5', name: 'Jessica' },
   { id: '6', name: 'Cady' },

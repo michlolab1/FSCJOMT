@@ -1,6 +1,6 @@
 {
   "name": "FSC Meeting Role Picker",
-  "description": "Prestigious European Magical Academy Finance Faculty Role Assigner for FINANCE YEAR END PARTY. Elect the Meeting Owner (MO), Meeting Taker (MT), and Joyful Observer (JO) across the 8 Finance Faculties: IBG, CBG, GFM, SUC, R&C, LRR, FC, Payment & Tax.",
+  "description": "Prestigious Taiwan Magical Academy Finance Faculty FSC Role Assigner for FINANCE YEAR END PARTY. Elect the Meeting Owner (MO), Meeting Taker (MT), and Joyful Observer (JO) across the 8 Finance Faculties: IBG, CBG, GFM, SUC, R&C, LRR, FC, Payment & Tax.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
