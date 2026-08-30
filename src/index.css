@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #fbf8f2;
+    color: #2e261f;
+    background-image: 
+      radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.18) 0%, transparent 65%),
+      radial-gradient(circle at 10% 25%, rgba(184, 134, 11, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 90% 30%, rgba(96, 165, 250, 0.09) 0%, transparent 50%),
+      radial-gradient(circle at 20% 75%, rgba(52, 211, 153, 0.08) 0%, transparent 55%),
+      radial-gradient(circle at 80% 80%, rgba(185, 28, 28, 0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(245, 230, 200, 0.6) 0%, transparent 70%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-cinzel {
+    font-family: 'Cinzel', 'EB Garamond', Georgia, serif;
+    letter-spacing: 0.04em;
+  }
+
+  .font-cinzel-decorative {
+    font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  }
+
+  .font-garamond {
+    font-family: 'EB Garamond', Georgia, serif;
+  }
+
+  .font-medieval {
+    font-family: 'MedievalSharp', 'Cinzel', Georgia, cursive;
+  }
+}
+
+/* Custom Scrollbar for Castle Archives */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f5efe3;
+  border-left: 1px solid rgba(197, 160, 89, 0.25);
+}
+::-webkit-scrollbar-thumb {
+  background: #dcd0b8;
+  border-radius: 4px;
+  border: 1px solid rgba(184, 134, 11, 0.4);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a059;
+}
+
+/* Luxurious Academy Metallic Typography */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #785208 0%, #b8860b 35%, #d4af37 70%, #996515 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.scarlet-gradient-text {
+  background: linear-gradient(135deg, #991b1b 0%, #dc2626 40%, #7f1d1d 80%, #450a0a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.emerald-gradient-text {
+  background: linear-gradient(135deg, #065f46 0%, #059669 40%, #047857 75%, #064e3b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sapphire-gradient-text {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 40%, #1d4ed8 75%, #172554 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.amber-gradient-text {
+  background: linear-gradient(135deg, #92400e 0%, #d97706 40%, #b45309 75%, #78350f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Elegant European Academy Vellum & Parchment Cards */
+.card-gothic-parchment {
+  background: linear-gradient(165deg, #ffffff 0%, #fdfbf7 45%, #f6f0e2 100%);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  box-shadow: 
+    0 12px 32px -8px rgba(163, 137, 90, 0.18),
+    0 4px 12px -2px rgba(60, 45, 20, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  position: relative;
+}
+
+.card-gothic-parchment:hover {
+  border-color: rgba(184, 134, 11, 0.65);
+  box-shadow: 
+    0 18px 40px -8px rgba(163, 137, 90, 0.25),
+    0 6px 16px -2px rgba(60, 45, 20, 0.08),
+    0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+/* Realistic 3D Carmine Red Wax Seal Stamp */
+.wax-seal-badge {
+  background: radial-gradient(circle at 35% 35%, #b91c1c, #881337 65%, #4c0519 100%);
+  box-shadow: 
+    0 4px 12px rgba(120, 20, 30, 0.35),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.4);
+  border: 1.5px solid rgba(245, 208, 115, 0.9);
+}
+
+/* Royal Pointed Arch Frame */
+.gothic-arch-frame {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fbf8f0 100%);
+  border: 1.5px solid rgba(197, 160, 89, 0.5);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+}
+
+/* Stained Glass Glow Radiance */
+.stained-glass-glow {
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, rgba(185, 28, 28, 0.1) 30%, rgba(37, 99, 235, 0.1) 60%, transparent 80%);
+}
+
+/* Masonry Border Details */
+.stone-brick-border {
+  border: 2px solid #e2d7be;
+  box-shadow: inset 0 0 8px rgba(180, 150, 100, 0.2);
+}
+
+/* Delicate Gold Corner Filigree Accents */
+.filigree-corner-tl {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 14px;
+  height: 14px;
+  border-top: 1.5px solid rgba(184, 134, 11, 0.65);
+  border-left: 1.5px solid rgba(184, 134, 11, 0.65);
+  pointer-events: none;
+}
+
+.filigree-corner-tr {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 14px;
+  height: 14px;
+  border-top: 1.5px solid rgba(184, 134, 11, 0.65);
+  border-right: 1.5px solid rgba(184, 134, 11, 0.65);
+  pointer-events: none;
+}
+
+.filigree-corner-bl {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  width: 14px;
+  height: 14px;
+  border-bottom: 1.5px solid rgba(184, 134, 11, 0.65);
+  border-left: 1.5px solid rgba(184, 134, 11, 0.65);
+  pointer-events: none;
+}
+
+.filigree-corner-br {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 14px;
+  height: 14px;
+  border-bottom: 1.5px solid rgba(184, 134, 11, 0.65);
+  border-right: 1.5px solid rgba(184, 134, 11, 0.65);
+  pointer-events: none;
+}
+
+/* Keyframe Animations */
+@keyframes candleFlame {
+  0%, 100% {
+    transform: scale(1) translateY(0) rotate(0deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.8));
+  }
+  20% {
+    transform: scale(1.08, 0.92) translateY(-1px) rotate(-2deg);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.9));
+  }
+  40% {
+    transform: scale(0.95, 1.05) translateY(-2px) rotate(1deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 7px rgba(253, 224, 71, 0.75));
+  }
+  60% {
+    transform: scale(1.04, 0.96) translateY(-1px) rotate(-1deg);
+    opacity: 0.9;
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.85));
+  }
+  80% {
+    transform: scale(0.98, 1.02) translateY(0) rotate(2deg);
+    opacity: 0.88;
+    filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.8));
+  }
+}
+
+.animate-candle-flame {
+  animation: candleFlame 2.2s ease-in-out infinite;
+}
+
+@keyframes floatCandle1 {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes floatCandle2 {
+  0%, 100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes floatCandle3 {
+  0%, 100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float-candle-1 {
+  animation: floatCandle1 4.5s ease-in-out infinite;
+}
+
+.animate-float-candle-2 {
+  animation: floatCandle2 5.2s ease-in-out infinite;
+}
+
+.animate-float-candle-3 {
+  animation: floatCandle3 3.8s ease-in-out infinite;
+}
+
+@keyframes runeSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rune-spin {
+  animation: runeSpinSlow 24s linear infinite;
+}
+
+.animate-rune-spin-reverse {
+  animation: runeSpinSlow 32s linear infinite reverse;
+}
+
+@keyframes hatWiggleDynamic {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-6deg) scale(1.03);
+  }
+  40% {
+    transform: rotate(5deg) scale(1.02);
+  }
+  60% {
+    transform: rotate(-4deg) scale(1.04);
+  }
+  80% {
+    transform: rotate(3deg) scale(1.01);
+  }
+}
+
+.animate-hat-wiggle {
+  animation: hatWiggleDynamic 0.65s ease-in-out infinite;
+}
+
+@keyframes quillScratch {
+  0%, 100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  25% {
+    transform: rotate(8deg) translate(2px, -3px);
+  }
+  50% {
+    transform: rotate(-5deg) translate(-2px, 1px);
+  }
+  75% {
+    transform: rotate(6deg) translate(1px, -2px);
+  }
+}
+
+.animate-quill {
+  animation: quillScratch 2s ease-in-out infinite;
+}
+
+@keyframes magicAuraPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.05);
+  }
+}
+
+.animate-aura-pulse {
+  animation: magicAuraPulse 3s ease-in-out infinite;
+}
