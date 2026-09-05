@@ -74,7 +74,7 @@ export const RoleCard: React.FC<RoleCardProps> = ({
           alt={config.title}
           onError={handleImageError}
           style={{ transform: scaleTransform }}
-          className={`w-full h-full ${fitMode} filter drop-shadow-[0_2px_6px_rgba(0,0,0,0.2)] rounded-xl transition-transform duration-200`}
+          className={`w-full h-full ${fitMode} filter drop-shadow-[0_0_8px_rgba(234,179,8,0.35)] rounded-xl transition-transform duration-200`}
         />
       );
     }

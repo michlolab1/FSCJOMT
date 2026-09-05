@@ -24,7 +24,7 @@ export const HouseBanners: React.FC<HouseBannersProps> = ({ currentTheme, onSele
             alt={faculty.name}
             onError={() => setFailedEmblems((prev) => ({ ...prev, [key]: true }))}
             style={{ transform: scale !== 1.0 ? `scale(${scale})` : undefined }}
-            className={`w-full h-full ${fitMode} filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.22)] transition-transform duration-200`}
+            className={`w-full h-full ${fitMode} filter drop-shadow-[0_0_8px_rgba(234,179,8,0.35)] transition-transform duration-200`}
           />
         </div>
       );
