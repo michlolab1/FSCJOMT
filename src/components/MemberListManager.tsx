@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Member } from '../types';
 import { sounds } from '../utils/sound';
+import { DEFAULT_MEMBERS } from '../utils/constants';
 
 interface MemberListManagerProps {
   members: Member[];
@@ -76,7 +77,7 @@ export const MemberListManager: React.FC<MemberListManagerProps> = ({
             title="Reset to default roster"
           >
             <i className="fa-solid fa-rotate-left text-xs" />
-            <span>Reset (15)</span>
+            <span>Reset ({DEFAULT_MEMBERS.length})</span>
           </button>
           <button
             type="button"

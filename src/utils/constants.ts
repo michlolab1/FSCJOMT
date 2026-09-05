@@ -27,6 +27,7 @@ export const DEFAULT_MEMBERS: Member[] = [
   { id: '13', name: 'Ivy' },
   { id: '14', name: 'Anita' },
   { id: '15', name: 'Shelly' },
+  { id: '16', name: 'Lily' },
 ];
 
 export interface FacultyInfo {

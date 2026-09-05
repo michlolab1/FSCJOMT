@@ -21,7 +21,7 @@ import { Member, FacultyTheme, AssignmentResult } from './types';
 import { sounds } from './utils/sound';
 import { triggerMagicalConfetti, triggerSingleCardSparkle } from './utils/confetti';
 
-const STORAGE_MEMBERS_KEY = 'fsc_picker_members_finance_v4';
+const STORAGE_MEMBERS_KEY = 'fsc_picker_members_finance_v5';
 const STORAGE_HISTORY_KEY = 'fsc_picker_history_finance_v4';
 const STORAGE_THEME_KEY = 'fsc_picker_theme_finance_v4';
 const STORAGE_MUTE_KEY = 'fsc_picker_muted_finance_v4';
@@ -34,6 +34,18 @@ export default function App() {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+      // Migrate from previous storage version and ensure Lily is included
+      const oldSaved = localStorage.getItem('fsc_picker_members_finance_v4');
+      if (oldSaved) {
+        const parsedOld = JSON.parse(oldSaved);
+        if (Array.isArray(parsedOld) && parsedOld.length > 0) {
+          const hasLily = parsedOld.some((m: Member) => m.name.toLowerCase() === 'lily');
+          if (!hasLily) {
+            return [...parsedOld, { id: '16', name: 'Lily' }];
+          }
+          return parsedOld;
+        }
       }
     } catch {
       // fallback
