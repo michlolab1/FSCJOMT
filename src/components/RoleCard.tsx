@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { RoleConfig } from '../types';
 import { triggerSingleCardSparkle } from '../utils/confetti';
 import { sounds } from '../utils/sound';
@@ -26,6 +26,35 @@ export const RoleCard: React.FC<RoleCardProps> = ({
   const cardId = `role-card-${config.type.toLowerCase()}`;
   const displayName = isRolling ? (rollingName || '???') : (currentAssignee || '—');
 
+  const roleKey = config.type.toLowerCase();
+  const candidateUrls = [
+    config.imageUrl,
+    `/images/roles/${roleKey}.png`,
+    `/images/${roleKey}.png`,
+    `/images/roles/${roleKey}.jpg`,
+    `/images/${roleKey}.jpg`,
+    `/images/roles/${roleKey}.jpeg`,
+    `/images/${roleKey}.jpeg`,
+    `/images/roles/${roleKey}.webp`,
+    `/images/${roleKey}.webp`,
+  ].filter(Boolean) as string[];
+
+  const [srcIndex, setSrcIndex] = useState(0);
+  const [allImagesFailed, setAllImagesFailed] = useState(false);
+
+  useEffect(() => {
+    setSrcIndex(0);
+    setAllImagesFailed(false);
+  }, [config.imageUrl, config.type]);
+
+  const handleImageError = () => {
+    if (srcIndex + 1 < candidateUrls.length) {
+      setSrcIndex((prev) => prev + 1);
+    } else {
+      setAllImagesFailed(true);
+    }
+  };
+
   const handleCardClick = () => {
     if (!isRolling && currentAssignee) {
       triggerSingleCardSparkle(cardId);
@@ -33,8 +62,23 @@ export const RoleCard: React.FC<RoleCardProps> = ({
     }
   };
 
-  // Dedicated Illustrated SVG Artwork for each role
+  // Dedicated Illustrated Artwork for each role (custom image or SVG)
   const renderRoleArtwork = () => {
+    if (!allImagesFailed && candidateUrls[srcIndex]) {
+      const fitMode = config.imageFit === 'cover' ? 'object-cover' : 'object-contain';
+      const scaleTransform = config.imageScale ? `scale(${config.imageScale})` : undefined;
+
+      return (
+        <img
+          src={candidateUrls[srcIndex]}
+          alt={config.title}
+          onError={handleImageError}
+          style={{ transform: scaleTransform }}
+          className={`w-full h-full ${fitMode} filter drop-shadow-[0_2px_6px_rgba(0,0,0,0.2)] rounded-xl transition-transform duration-200`}
+        />
+      );
+    }
+
     if (config.type === 'MO') {
       return (
         <svg viewBox="0 0 100 100" className="w-full h-full filter drop-shadow-[0_2px_6px_rgba(180,130,40,0.35)]">
@@ -184,7 +228,7 @@ export const RoleCard: React.FC<RoleCardProps> = ({
 
         {/* Central Illustrated Artwork Box */}
         <div className="flex items-center justify-center my-3">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 p-2 rounded-2xl bg-gradient-to-b from-[#ffffff] to-[#faf4e6] border border-[#c5a059]/40 shadow-sm flex items-center justify-center transition-transform hover:scale-105 duration-300">
+          <div className="w-20 h-20 sm:w-24 sm:h-24 p-1 rounded-2xl bg-gradient-to-b from-[#ffffff] to-[#faf4e6] border border-[#c5a059]/40 shadow-sm flex items-center justify-center overflow-hidden transition-transform hover:scale-105 duration-300">
             {renderRoleArtwork()}
           </div>
         </div>

@@ -13,6 +13,7 @@ import {
   FIXED_DEFAULT_MO,
   ROLE_CONFIGS,
   SORTING_HAT_QUOTES,
+  SORTING_HAT_IMAGE_URL,
   NEVER_DRAWN_NAMES,
   FINANCE_FACULTIES,
   getMeetingDateFormat,
@@ -382,6 +383,7 @@ export default function App() {
           onSort={handleStartSorting}
           currentQuote={currentQuote}
           hasDrawn={hasDrawn}
+          hatImageUrl={SORTING_HAT_IMAGE_URL}
           disabled={getActiveCandidates().filter((c) => c.name.toLowerCase() !== FIXED_DEFAULT_MO.toLowerCase()).length < 2 || rollingSingleRole !== null}
         />
 

@@ -19,6 +19,7 @@ export interface Member {
   isAbsent?: boolean;
   isExempt?: boolean; // Protected from drawing (e.g. Ellen)
   avatarColor?: string;
+  avatarUrl?: string; // Optional custom avatar image path or URL
   faculty?: FacultyId;
 }
 
@@ -32,6 +33,9 @@ export interface RoleConfig {
   description: string;
   artifactName: string;
   responsibilities: string[];
+  imageUrl?: string; // Optional custom image path or URL (e.g. '/images/roles/mo.png')
+  imageFit?: 'contain' | 'cover'; // 'contain' 保留完整比例 / 'cover' 填滿卡片圖框 (預設 'contain')
+  imageScale?: number; // 縮放比例 (例如 1.0, 1.2, 1.5)
   houseColor: {
     primary: string;
     secondary: string;

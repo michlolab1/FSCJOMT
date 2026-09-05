@@ -10,12 +10,31 @@ interface HouseBannersProps {
 
 export const HouseBanners: React.FC<HouseBannersProps> = ({ currentTheme, onSelectTheme }) => {
   const facultyKeys: FacultyId[] = ['ibg', 'cbg', 'gfm', 'suc', 'rc', 'lrr', 'fc', 'payment_tax'];
+  const [failedEmblems, setFailedEmblems] = React.useState<Record<string, boolean>>({});
 
   const renderFacultyEmblemSvg = (key: FacultyId) => {
-    switch (key) {
-      case 'ibg':
-        return (
-          <svg viewBox="0 0 90 100" className="w-16 h-18 sm:w-18 sm:h-20 filter drop-shadow-[0_4px_8px_rgba(26,54,93,0.3)]">
+    const faculty = FINANCE_FACULTIES[key];
+    if (faculty?.imageUrl && !failedEmblems[key]) {
+      const scale = faculty.imageScale ?? 1.0;
+      const fitMode = faculty.imageFit === 'cover' ? 'object-cover' : 'object-contain';
+      return (
+        <div className="w-14 h-16 sm:w-16 sm:h-20 flex-shrink-0 flex items-center justify-center overflow-hidden">
+          <img
+            src={faculty.imageUrl}
+            alt={faculty.name}
+            onError={() => setFailedEmblems((prev) => ({ ...prev, [key]: true }))}
+            style={{ transform: scale !== 1.0 ? `scale(${scale})` : undefined }}
+            className={`w-full h-full ${fitMode} filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.22)] transition-transform duration-200`}
+          />
+        </div>
+      );
+    }
+
+    const svgShield = (() => {
+      switch (key) {
+        case 'ibg':
+          return (
+            <svg viewBox="0 0 90 100" className="w-full h-full filter drop-shadow-[0_4px_8px_rgba(26,54,93,0.3)]">
             <defs>
               <linearGradient id="ibgShieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#1e3a8a" />
@@ -308,8 +327,17 @@ export const HouseBanners: React.FC<HouseBannersProps> = ({ currentTheme, onSele
             </g>
           </svg>
         );
+      default:
+        return null;
     }
-  };
+  })();
+
+  return (
+    <div className="w-14 h-16 sm:w-16 sm:h-20 flex-shrink-0 flex items-center justify-center">
+      {svgShield}
+    </div>
+  );
+};
 
   return (
     <div className="relative z-20 my-4 sm:my-6">

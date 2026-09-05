@@ -4,6 +4,10 @@ export const NEVER_DRAWN_NAMES = ['Ellen', 'Christie'];
 
 export const FIXED_DEFAULT_MO = 'Ted';
 
+// Custom image path for the central Sorting Hat (Leave undefined to use default magical SVG)
+// Example: '/images/sorting-hat.png' or full URL 'https://...'
+export const SORTING_HAT_IMAGE_URL: string | undefined = undefined;
+
 export function getMeetingDateFormat(date: Date = new Date()): string {
   const yyyy = date.getFullYear();
   const mm = String(date.getMonth() + 1).padStart(2, '0');
@@ -37,6 +41,9 @@ export interface FacultyInfo {
   fullName: string;
   subtitle: string;
   motto: string;
+  imageUrl?: string; // 學院自訂盾徽圖片路徑 (例如 '/images/faculties/CBG.png')
+  imageScale?: number; // 縮放倍率：可微調大小，例如 1.0, 1.1, 0.95
+  imageFit?: 'contain' | 'cover'; // 顯示方式：預設 'contain' (完整顯示不裁切)
   colors: {
     primary: string;
     secondary: string;
@@ -58,6 +65,8 @@ export const FINANCE_FACULTIES: Record<FacultyId, FacultyInfo> = {
     fullName: 'Institutional Banking Group',
     subtitle: 'Global Knowledge',
     motto: 'We connect the world with insight and foresight.',
+    imageUrl: '/images/faculties/IBG.png',
+    imageScale: 1.0,
     colors: {
       primary: '#1a365d',
       secondary: '#c5a059',
@@ -77,6 +86,8 @@ export const FINANCE_FACULTIES: Record<FacultyId, FacultyInfo> = {
     fullName: 'Corporate Banking Group',
     subtitle: 'Leadership',
     motto: 'We lead with courage and drive meaningful impact.',
+    imageUrl: '/images/faculties/CBG.png',
+    imageScale: 1.0,
     colors: {
       primary: '#991b1b',
       secondary: '#d4af37',
@@ -96,6 +107,8 @@ export const FINANCE_FACULTIES: Record<FacultyId, FacultyInfo> = {
     fullName: 'Global Financial Markets',
     subtitle: 'Market Alchemy',
     motto: 'We turn insight into value and opportunity into growth.',
+    imageUrl: undefined, // 尚未上傳時保留預設精美天平符文 SVG 盾徽；上傳後可改為 '/images/faculties/GFM.png'
+    imageScale: 1.0,
     colors: {
       primary: '#065f46',
       secondary: '#b45309',
@@ -115,6 +128,8 @@ export const FINANCE_FACULTIES: Record<FacultyId, FacultyInfo> = {
     fullName: 'Strategic Unit Coordination',
     subtitle: 'Support',
     motto: 'We empower success through collaboration and care.',
+    imageUrl: '/images/faculties/SUC.png',
+    imageScale: 1.0,
     colors: {
       primary: '#581c87',
       secondary: '#dfb76c',
@@ -134,6 +149,8 @@ export const FINANCE_FACULTIES: Record<FacultyId, FacultyInfo> = {
     fullName: 'Risk & Control',
     subtitle: 'Risk & Control',
     motto: 'We safeguard integrity and strengthen our foundation.',
+    imageUrl: '/images/faculties/R&C.png',
+    imageScale: 1.0,
     colors: {
       primary: '#0f172a',
       secondary: '#d4af37',
@@ -153,6 +170,8 @@ export const FINANCE_FACULTIES: Record<FacultyId, FacultyInfo> = {
     fullName: 'Legal, Regulatory & Risk',
     subtitle: 'Rules',
     motto: 'We bring clarity to complexity and discipline to every decision.',
+    imageUrl: '/images/faculties/LRR.png',
+    imageScale: 1.0,
     colors: {
       primary: '#1d4ed8',
       secondary: '#d97706',
@@ -172,6 +191,8 @@ export const FINANCE_FACULTIES: Record<FacultyId, FacultyInfo> = {
     fullName: 'Financial Control',
     subtitle: 'Knowledge',
     motto: 'We translate knowledge into accuracy and value.',
+    imageUrl: '/images/faculties/FC.png',
+    imageScale: 1.0,
     colors: {
       primary: '#881337',
       secondary: '#dfb76c',
@@ -191,6 +212,8 @@ export const FINANCE_FACULTIES: Record<FacultyId, FacultyInfo> = {
     fullName: 'Payment, Clearing & Tax Planning',
     subtitle: 'Precision',
     motto: 'We ensure every detail counts and every obligation is met.',
+    imageUrl: '/images/faculties/Tax.png',
+    imageScale: 1.0,
     colors: {
       primary: '#0f766e',
       secondary: '#d97706',
@@ -218,6 +241,9 @@ export const ROLE_CONFIGS: Record<string, RoleConfig> = {
     fantasyTitle: 'Chancellor & Scepter Bearer',
     description: 'Directs the agenda, moderates discourse, and ratifies final resolutions.',
     artifactName: 'Chancellor’s Scepter of Strategy',
+    imageUrl: '/images/roles/mo.png',
+    imageFit: 'contain', 
+    imageScale: 1.05, 
     responsibilities: [
       'Sets agenda & leads discussion',
       'Drives alignment & decisions',
@@ -242,6 +268,9 @@ export const ROLE_CONFIGS: Record<string, RoleConfig> = {
     fantasyTitle: 'Archival Scribe & Quill Keeper',
     description: 'Chronicles key decisions, Action Items, and dispatches council minutes.',
     artifactName: 'Enchanted Archival Quill',
+    imageUrl: '/images/roles/mt.png',
+    imageFit: 'contain', 
+    imageScale: 1.05, 
     responsibilities: [
       'Captures key notes & Action Items',
       'Tracks owners & deadlines',
@@ -266,6 +295,9 @@ export const ROLE_CONFIGS: Record<string, RoleConfig> = {
     fantasyTitle: 'Keeper of Lumos & Morale',
     description: 'Maintains positive team energy, team harmony, and sparks cheerful collaboration.',
     artifactName: 'Radiant Chalice of Lumos',
+    imageUrl: '/images/roles/jo.png',
+    imageFit: 'contain',
+    imageScale: 1.05,
     responsibilities: [
       'Energizes engagement & mood',
       'Shares positive observations',

@@ -6,6 +6,7 @@ interface SortingHatButtonProps {
   currentQuote: string;
   hasDrawn: boolean;
   disabled?: boolean;
+  hatImageUrl?: string; // Optional custom sorting hat image (e.g. '/images/sorting-hat.png')
 }
 
 export const SortingHatButton: React.FC<SortingHatButtonProps> = ({
@@ -13,6 +14,7 @@ export const SortingHatButton: React.FC<SortingHatButtonProps> = ({
   onSort,
   currentQuote,
   disabled = false,
+  hatImageUrl,
 }) => {
   return (
     <div className="relative flex flex-col items-center justify-center my-4 sm:my-6 px-4 z-20">
@@ -71,30 +73,38 @@ export const SortingHatButton: React.FC<SortingHatButtonProps> = ({
           }`}
           aria-label="Sorting Hat"
         >
-          {/* Sorting Hat Illustrated SVG */}
+          {/* Sorting Hat Illustrated SVG or Custom Image */}
           <div className={`relative w-9 h-9 sm:w-11 sm:h-11 flex-shrink-0 ${isRolling ? 'animate-hat-wiggle' : 'animate-float'}`}>
-            <svg
-              viewBox="0 0 64 64"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-full h-full filter drop-shadow-[0_2px_4px_rgba(80,40,10,0.4)]"
-            >
-              <ellipse cx="32" cy="52" rx="28" ry="8" fill="#542c13" stroke="#2e1507" strokeWidth="2" />
-              <ellipse cx="32" cy="50" rx="24" ry="6" fill="#6d3919" />
-              <path
-                d="M14 49 C16 38, 22 28, 28 18 C30 14, 34 10, 36 6 C38 10, 44 8, 42 16 C40 24, 46 36, 50 49 Z"
-                fill="#542c13"
-                stroke="#2e1507"
-                strokeWidth="2"
+            {hatImageUrl ? (
+              <img
+                src={hatImageUrl}
+                alt="Sorting Hat"
+                className="w-full h-full object-contain filter drop-shadow-[0_2px_4px_rgba(80,40,10,0.4)]"
               />
-              <path d="M22 36 Q32 32 42 38" stroke="#361a0a" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M24 26 Q32 22 38 28" stroke="#361a0a" strokeWidth="2" strokeLinecap="round" />
-              <path d="M25 40 Q28 42 31 39" stroke="#fef08a" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M35 39 Q38 42 41 40" stroke="#fef08a" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M27 46 Q33 50 39 45" stroke="#241005" strokeWidth="3.2" strokeLinecap="round" />
-              <path d="M17 48 Q32 44 47 48" stroke="#ffd700" strokeWidth="2.5" />
-              <rect x="29" y="44" width="6" height="5" rx="1" fill="#fef08a" stroke="#b45309" strokeWidth="1.2" />
-            </svg>
+            ) : (
+              <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-full h-full filter drop-shadow-[0_2px_4px_rgba(80,40,10,0.4)]"
+              >
+                <ellipse cx="32" cy="52" rx="28" ry="8" fill="#542c13" stroke="#2e1507" strokeWidth="2" />
+                <ellipse cx="32" cy="50" rx="24" ry="6" fill="#6d3919" />
+                <path
+                  d="M14 49 C16 38, 22 28, 28 18 C30 14, 34 10, 36 6 C38 10, 44 8, 42 16 C40 24, 46 36, 50 49 Z"
+                  fill="#542c13"
+                  stroke="#2e1507"
+                  strokeWidth="2"
+                />
+                <path d="M22 36 Q32 32 42 38" stroke="#361a0a" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M24 26 Q32 22 38 28" stroke="#361a0a" strokeWidth="2" strokeLinecap="round" />
+                <path d="M25 40 Q28 42 31 39" stroke="#fef08a" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M35 39 Q38 42 41 40" stroke="#fef08a" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M27 46 Q33 50 39 45" stroke="#241005" strokeWidth="3.2" strokeLinecap="round" />
+                <path d="M17 48 Q32 44 47 48" stroke="#ffd700" strokeWidth="2.5" />
+                <rect x="29" y="44" width="6" height="5" rx="1" fill="#fef08a" stroke="#b45309" strokeWidth="1.2" />
+              </svg>
+            )}
           </div>
 
           <div className="flex flex-col text-left">
