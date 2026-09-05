@@ -320,3 +320,79 @@
 .animate-aura-pulse {
   animation: magicAuraPulse 3s ease-in-out infinite;
 }
+
+@keyframes hatYawnAnimation {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  15% {
+    transform: scale(0.95, 1.08) rotate(-4deg) translateY(-2px);
+  }
+  35% {
+    transform: scale(0.88, 1.28) rotate(-10deg) translateY(-8px);
+  }
+  55% {
+    transform: scale(1.22, 0.85) rotate(6deg) translateY(3px);
+  }
+  75% {
+    transform: scale(0.96, 1.06) rotate(-3deg) translateY(-2px);
+  }
+  90% {
+    transform: scale(1.04, 0.97) rotate(1deg) translateY(0);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-hat-yawn {
+  animation: hatYawnAnimation 1.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes hatGreetAnimation {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  20% {
+    transform: scale(1.05) rotate(-16deg) translateY(-4px);
+  }
+  40% {
+    transform: scale(1.12) rotate(14deg) translateY(-2px);
+  }
+  60% {
+    transform: scale(1.08) rotate(-8deg) translateY(1px);
+  }
+  80% {
+    transform: scale(1.02) rotate(4deg) translateY(0);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-hat-greet {
+  animation: hatGreetAnimation 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes particleFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0px) scale(0.6);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.1);
+  }
+  80% {
+    opacity: 0.9;
+    transform: translateY(-26px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-38px) scale(0.8);
+  }
+}
+
+.animate-particle-float {
+  animation: particleFloatUp 1.8s ease-out forwards;
+}

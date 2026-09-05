@@ -1,4 +1,5 @@
 import React from 'react';
+import { sounds } from '../utils/sound';
 
 interface SortingHatButtonProps {
   isRolling: boolean;
@@ -9,6 +10,63 @@ interface SortingHatButtonProps {
   hatImageUrl?: string; // Optional custom sorting hat image (e.g. '/images/sorting-hat.png')
 }
 
+interface ParticleItem {
+  id: number;
+  symbol: string;
+  left: number;
+}
+
+const HAT_IDLE_INTERACTIONS = [
+  {
+    anim: 'animate-hat-yawn',
+    sound: 'yawn' as const,
+    symbol: '💤',
+    quote: '🥱 *Yawwwwn*... Who dares disturb my slumber before the grand feast?',
+  },
+  {
+    anim: 'animate-hat-greet',
+    sound: 'greet' as const,
+    symbol: '✨',
+    quote: '🎩 *Tips brim* Greetings, young scholar! Seeking wisdom or just causing mischief?',
+  },
+  {
+    anim: 'animate-hat-yawn',
+    sound: 'yawn' as const,
+    symbol: 'Zzz',
+    quote: '🥱 *Mmmph*... Five more minutes of nap in Dumbledore\'s office, please...',
+  },
+  {
+    anim: 'animate-hat-greet',
+    sound: 'greet' as const,
+    symbol: '🪄',
+    quote: '✨ A curious tap! Such bold inquisitiveness belongs in Gryffindor... or Ravenclaw?',
+  },
+  {
+    anim: 'animate-hat-yawn',
+    sound: 'yawn' as const,
+    symbol: '🥱',
+    quote: '🥱 *Stretches wrinkles* Ah, is it time for the Council Ceremony? Press the button to begin!',
+  },
+  {
+    anim: 'animate-hat-greet',
+    sound: 'greet' as const,
+    symbol: '🌟',
+    quote: '🎩 Careful with the embroidery! A thousand years of spells went into this velvet!',
+  },
+  {
+    anim: 'animate-hat-greet',
+    sound: 'greet' as const,
+    symbol: '🎩',
+    quote: '✨ "Difficult, very difficult... plenty of courage I see, not a bad mind either!"',
+  },
+  {
+    anim: 'animate-hat-yawn',
+    sound: 'yawn' as const,
+    symbol: '💤',
+    quote: '🥱 *Smacks leather lips* ...Ah, I was having such a lovely dream about treacle tarts...',
+  },
+];
+
 export const SortingHatButton: React.FC<SortingHatButtonProps> = ({
   isRolling,
   onSort,
@@ -16,6 +74,69 @@ export const SortingHatButton: React.FC<SortingHatButtonProps> = ({
   disabled = false,
   hatImageUrl,
 }) => {
+  const [interactiveQuote, setInteractiveQuote] = React.useState<string | null>(null);
+  const [animClass, setAnimClass] = React.useState<string>('');
+  const [particles, setParticles] = React.useState<ParticleItem[]>([]);
+  const lastInteractionIdx = React.useRef<number>(-1);
+
+  // Auto-revert interactive quote after a few seconds
+  React.useEffect(() => {
+    if (!interactiveQuote) return;
+    const timer = setTimeout(() => {
+      setInteractiveQuote(null);
+    }, 4200);
+    return () => clearTimeout(timer);
+  }, [interactiveQuote]);
+
+  // Cancel custom interaction if sorting is initiated
+  React.useEffect(() => {
+    if (isRolling) {
+      setInteractiveQuote(null);
+      setAnimClass('');
+      setParticles([]);
+    }
+  }, [isRolling]);
+
+  const handleHatInteractiveClick = (e: React.MouseEvent) => {
+    e.stopPropagation(); // prevent triggering the full onSort action
+    if (isRolling || disabled) return;
+
+    // Pick a different interaction each time
+    let nextIdx = Math.floor(Math.random() * HAT_IDLE_INTERACTIONS.length);
+    if (nextIdx === lastInteractionIdx.current && HAT_IDLE_INTERACTIONS.length > 1) {
+      nextIdx = (nextIdx + 1) % HAT_IDLE_INTERACTIONS.length;
+    }
+    lastInteractionIdx.current = nextIdx;
+    const item = HAT_IDLE_INTERACTIONS[nextIdx];
+
+    if (item.sound === 'yawn') {
+      sounds.playHatYawn();
+    } else {
+      sounds.playHatGreet();
+    }
+
+    setAnimClass(item.anim);
+    setInteractiveQuote(item.quote);
+
+    const particleId = Date.now();
+    setParticles((prev) => [
+      ...prev,
+      { id: particleId, symbol: item.symbol, left: Math.floor(Math.random() * 32) - 16 },
+    ]);
+
+    setTimeout(() => {
+      setParticles((prev) => prev.filter((p) => p.id !== particleId));
+    }, 1800);
+
+    setTimeout(() => {
+      setAnimClass('');
+    }, 1600);
+  };
+
+  const displayedQuote = isRolling
+    ? '“Deciding council roles...”'
+    : interactiveQuote || currentQuote;
+
   return (
     <div className="relative flex flex-col items-center justify-center my-4 sm:my-6 px-4 z-20">
       {/* Background Alchemical Rune Circle in Champagne Gold */}
@@ -43,10 +164,15 @@ export const SortingHatButton: React.FC<SortingHatButtonProps> = ({
 
       {/* Sorting Hat Quote Pill (Parchment Vellum Bubble) */}
       <div className="relative mb-4 max-w-lg w-full text-center">
-        <div className="relative inline-block px-5 sm:px-6 py-2.5 rounded-2xl bg-gradient-to-b from-[#ffffff] to-[#faf5ea] border border-[#c5a059]/60 shadow-[0_6px_20px_rgba(180,140,70,0.18)] backdrop-blur-md">
+        <div className={`relative inline-block px-5 sm:px-6 py-2.5 rounded-2xl bg-gradient-to-b from-[#ffffff] to-[#faf5ea] border transition-all duration-300 shadow-[0_6px_20px_rgba(180,140,70,0.18)] backdrop-blur-md ${
+          interactiveQuote ? 'border-[#eab308] scale-102 shadow-[0_8px_25px_rgba(234,179,8,0.3)]' : 'border-[#c5a059]/60'
+        }`}>
           <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[#3d3124]">
-            <span className="italic font-garamond text-sm sm:text-base text-[#785208]">
-              {isRolling ? '“Deciding council roles...”' : currentQuote}
+            {interactiveQuote && (
+              <span className="text-[#d97706] animate-pulse">✨</span>
+            )}
+            <span className="italic font-garamond text-sm sm:text-base text-[#785208] transition-all duration-200">
+              {displayedQuote}
             </span>
           </div>
           <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#faf5ea] border-b border-r border-[#c5a059]/60 rotate-45" />
@@ -73,20 +199,37 @@ export const SortingHatButton: React.FC<SortingHatButtonProps> = ({
           }`}
           aria-label="Sorting Hat"
         >
-          {/* Sorting Hat Illustrated SVG or Custom Image */}
-          <div className={`relative w-9 h-9 sm:w-11 sm:h-11 flex-shrink-0 ${isRolling ? 'animate-hat-wiggle' : 'animate-float'}`}>
+          {/* Sorting Hat Interactive Element (Clickable when idle for character moments) */}
+          <div
+            onClick={handleHatInteractiveClick}
+            title={!isRolling ? "Click the Sorting Hat to interact! ✨" : undefined}
+            className={`relative w-9 h-9 sm:w-11 sm:h-11 flex-shrink-0 cursor-pointer transition-transform duration-300 hover:scale-115 active:scale-90 ${
+              isRolling ? 'animate-hat-wiggle' : animClass || 'animate-float'
+            }`}
+          >
+            {/* Floating Particles (Zzz, ✨, etc.) */}
+            {particles.map((p) => (
+              <span
+                key={p.id}
+                className="absolute -top-3 pointer-events-none text-sm select-none animate-particle-float font-bold filter drop-shadow-[0_0_5px_rgba(234,179,8,0.9)] z-30"
+                style={{ left: `calc(50% + ${p.left}px)` }}
+              >
+                {p.symbol}
+              </span>
+            ))}
+
             {hatImageUrl ? (
               <img
                 src={hatImageUrl}
                 alt="Sorting Hat"
-                className="w-full h-full object-contain filter drop-shadow-[0_2px_4px_rgba(80,40,10,0.4)]"
+                className="w-full h-full object-contain filter drop-shadow-[0_0_6px_rgba(234,179,8,0.4)]"
               />
             ) : (
               <svg
                 viewBox="0 0 64 64"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="w-full h-full filter drop-shadow-[0_2px_4px_rgba(80,40,10,0.4)]"
+                className="w-full h-full filter drop-shadow-[0_0_6px_rgba(234,179,8,0.4)]"
               >
                 <ellipse cx="32" cy="52" rx="28" ry="8" fill="#542c13" stroke="#2e1507" strokeWidth="2" />
                 <ellipse cx="32" cy="50" rx="24" ry="6" fill="#6d3919" />
@@ -117,3 +260,4 @@ export const SortingHatButton: React.FC<SortingHatButtonProps> = ({
     </div>
   );
 };
+

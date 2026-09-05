@@ -6,7 +6,7 @@ export const FIXED_DEFAULT_MO = 'Ted';
 
 // Custom image path for the central Sorting Hat (Leave undefined to use default magical SVG)
 // Example: '/images/sorting-hat.png' or full URL 'https://...'
-export const SORTING_HAT_IMAGE_URL: string | undefined = undefined;
+export const SORTING_HAT_IMAGE_URL: string | undefined = '/images/sorting-hat.png';
 
 export function getMeetingDateFormat(date: Date = new Date()): string {
   const yyyy = date.getFullYear();
