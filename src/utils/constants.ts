@@ -107,7 +107,7 @@ export const FINANCE_FACULTIES: Record<FacultyId, FacultyInfo> = {
     fullName: 'Global Financial Markets',
     subtitle: 'Market Alchemy',
     motto: 'We turn insight into value and opportunity into growth.',
-    imageUrl: undefined, // 尚未上傳時保留預設精美天平符文 SVG 盾徽；上傳後可改為 '/images/faculties/GFM.png'
+    imageUrl: '/images/faculties/GFM.png',
     imageScale: 1.0,
     colors: {
       primary: '#065f46',
